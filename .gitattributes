@@ -1,0 +1,3 @@
+# Language statistics: count the test and application code, not the fixture styling and templates.
+*.css linguist-detectable=false
+*.html linguist-detectable=false
