@@ -1,0 +1,46 @@
+name: Screenshots
+
+# Regenerates the README screenshots from the running fixtures and commits
+# them to docs/images. Run it from the Actions tab after a visible change.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    name: Capture README screenshots
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt -e . playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@v1
+      - name: Start fixtures
+        run: |
+          python scripts/serve_fixtures.py --background
+          sleep 4
+      - name: Run security suite (report is captured)
+        run: robot --outputdir evidence/security tests/security
+      - name: Capture screenshots
+        run: python scripts/take_screenshots.py
+      - name: Stop fixtures
+        if: always()
+        run: python scripts/serve_fixtures.py --stop
+      - name: Commit images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/images
+          if git diff --cached --quiet; then
+            echo "Screenshots unchanged."
+          else
+            git commit -m "docs: regenerate README screenshots"
+            git push
+          fi
