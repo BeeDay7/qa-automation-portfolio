@@ -29,6 +29,29 @@ substitute for professional experience or formal certification.
 
 ---
 
+## At a glance
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/storefront.png" alt="Azam Trading Store home page: the storefront fixture targeted by the UI suite"></td>
+<td width="50%"><img src="docs/images/security-report.png" alt="Robot Framework report for the security suite: 20 of 20 tests passed"></td>
+</tr>
+<tr>
+<td><sub><b>Azam Trading Store</b>, the storefront fixture behind the 31 UI tests.</sub></td>
+<td><sub><b>Security suite report</b>: 20 of 20 ASVS-mapped controls passing.</sub></td>
+</tr>
+</table>
+
+<img src="docs/images/auth-log-xss-fixed.png" alt="SecurePortal admin auth log showing an HTML payload rendered as plain text after the stored XSS fix">
+
+<sub><b>Stored XSS, fixed.</b> An anonymous login attempt with the username
+<code>&lt;img src=x …&gt;</code> now appears in the admin auth log as plain text instead
+of being parsed as HTML. Test SEC-010 checks this on every push
+(<a href="docs/SECURITY_REVIEW.md">security review, F-01</a>). The screenshots are
+captured from the running fixtures by the <code>screenshots</code> workflow.</sub>
+
+---
+
 ## Why this repository exists
 
 Reviewers who evaluate test automation for quality engineering
